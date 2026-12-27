@@ -1,64 +1,66 @@
-# Diâmetro de Árvore e Contagem de Ciclos Máximos (TP1 - Na Tora)
+> 🇧🇷 **Português:** [Leia este README em Português](README.pt-BR.md)
 
-Trabalho Prático 1 desenvolvido para a disciplina de **Algoritmos I** do Departamento de Ciência da Computação da **Universidade Federal de Minas Gerais (DCC/UFMG)**.
+# Tree Diameter & Maximum Cycle Counter (TP1 - Na Tora)
 
----
-
-## 📌 Visão Geral do Projeto
-
-O campus é modelado como uma **árvore** com $N$ vértices (prédios) e $N - 1$ arestas bidirecionais (caminhos oficiais), garantindo que existe um único caminho simples entre qualquer par de vértices.
-
-Ao adicionar exatamente uma nova aresta entre dois prédios existentes, forma-se um ciclo simples único cujo comprimento (número de prédios/arestas no ciclo) é igual à distância entre esses dois vértices na árvore somada a $1$. O programa calcula:
-
-1. **Comprimento do maior ciclo possível** ($\text{diâmetro} + 1$).
-2. **Quantidade de maneiras distintas** de escolher o par de prédios para conectar e formar um ciclo de tamanho máximo.
+Practical Assignment 1 developed for the **Algorithms I** course at the Department of Computer Science, **Federal University of Minas Gerais (DCC/UFMG)**.
 
 ---
 
-## 🏗️ Estratégia e Decisões de Implementação
+## 📌 Project Overview
 
-A solução explora propriedades estruturais de **diâmetro e centro de árvores** utilizando exclusivamente **Busca em Largura (BFS)**:
+The campus is modeled as a **tree** with $N$ vertices (buildings) and $N - 1$ bidirectional edges (official paths), ensuring a unique simple path between any pair of vertices.
 
-1. **Cálculo do Diâmetro em Duas BFS (`bfs`):**
-   - Executa uma primeira BFS a partir de um vértice arbitrário (`0`) para localizar um extremo do diâmetro (`pontaA`).
-   - Executa uma segunda BFS a partir de `pontaA` para encontrar o extremo oposto (`pontaB`), obtendo o comprimento do diâmetro $D$ e o vetor de predecessores (`pai`) para reconstruir o caminho diametral.
-   - O tamanho do maior ciclo é diretamente $D + 1$.
+Adding exactly one new edge between two existing buildings creates a unique simple cycle whose length (number of buildings/edges in the cycle) equals the tree distance between those two vertices plus $1$. The program computes:
 
-2. **Contagem de Pares Diametrais pelo Centro da Árvore (`conta_folhas_na_ponta`):**
-   - **Diâmetro ímpar ($D = 2r + 1$):** a árvore possui **dois centros** adjacentes (`centro1` e `centro2`). Todo caminho de comprimento $D$ cruza a aresta entre eles, ligando um vértice a distância $r$ de `centro1` (do seu lado) a um vértice a distância $r$ de `centro2` (do lado oposto). O número de pares é o produto $c_1 \cdot c_2$.
-   - **Diâmetro par ($D = 2r$):** a árvore possui **um único centro** (`centro`). Todo caminho de comprimento $D$ liga dois vértices a distância $r$ do centro pertencentes a subárvores distintas ligadas a `centro`. Se $c_i$ é a quantidade de nós nessa profundidade na $i$-ésima subárvore, o total de pares é:
+1. **Length of the longest possible cycle** ($\text{diameter} + 1$).
+2. **Number of distinct ways** to choose the pair of buildings to connect in order to form a cycle of maximum length.
+
+---
+
+## 🏗️ Strategy & Implementation Decisions
+
+The solution exploits structural properties of **tree diameter and tree centers** using only **Breadth-First Search (BFS)**:
+
+1. **Two-BFS Diameter Computation (`bfs`):**
+   - Runs a first BFS from an arbitrary vertex (`0`) to locate one endpoint of the diameter (`pontaA`).
+   - Runs a second BFS from `pontaA` to find the opposite endpoint (`pontaB`), obtaining the diameter length $D$ and the predecessor array (`pai`) to reconstruct the diametral path.
+   - The longest cycle length is directly $D + 1$.
+
+2. **Counting Diametral Pairs via Tree Center(s) (`conta_folhas_na_ponta`):**
+   - **Odd diameter ($D = 2r + 1$):** the tree has **two adjacent centers** (`centro1` and `centro2`). Every path of length $D$ crosses the edge between them, connecting a vertex at distance $r$ from `centro1` (on its side) to a vertex at distance $r$ from `centro2` (on the opposite side). The number of pairs is the product $c_1 \cdot c_2$.
+   - **Even diameter ($D = 2r$):** the tree has a **single center** (`centro`). Every path of length $D$ connects two vertices at distance $r$ from the center belonging to distinct subtrees attached to `centro`. If $c_i$ is the number of nodes at that depth in the $i$-th subtree, the total number of pairs is:
 
 $$\frac{\left(\sum_i c_i\right)^2 - \sum_i c_i^2}{2}$$
 
-3. **Entrada/Saída e Tipos:**
-   - Uso de `scanf`/`printf` para lidar com eficiência com até $N \le 10^6$ vértices dentro do limite de 2 segundos.
-   - Uso de `long long` para a contagem de combinações, evitando *overflow* em árvores com muitos extremos diametrais (como grafos estrela).
+3. **I/O and Data Types:**
+   - Uses `scanf`/`printf` to handle up to $N \le 10^6$ vertices well within the 2-second time limit.
+   - Uses 64-bit integers (`long long`) for the pair count, avoiding overflow on trees with many diametral endpoints (such as star graphs).
 
 ---
 
-## ⏱️ Análise de Complexidade
+## ⏱️ Complexity Analysis
 
-* **Tempo:** $O(N)$, pois realiza duas buscas em largura completas e uma travessia adicional particionada a partir do(s) centro(s), visitando cada vértice e aresta um número constante de vezes.
-* **Espaço:** $O(N)$, correspondente à lista de adjacência da árvore e aos vetores auxiliares de distância, predecessores e fila da BFS.
+* **Time:** $O(N)$, performing two full BFS traversals and one partitioned traversal from the center(s), visiting each vertex and edge a constant number of times.
+* **Space:** $O(N)$, for the adjacency list and auxiliary distance, predecessor, and BFS queue structures.
 
 ---
 
-## 🚀 Compilação e Execução
+## 🚀 Build & Run
 
 ```bash
-# Compilar com g++ (C++17)
+# Compile with g++ (C++17)
 g++ -O2 -std=c++17 tp1.cpp -o tp1
 
-# Ou via Makefile
+# Or via Makefile
 make
 
-# Executar redirecionando a entrada padrão
-./tp1 < entrada.txt
+# Run with standard input redirection
+./tp1 < input.txt
 ```
 
-### Exemplo
+### Example
 
-**Entrada:**
+**Input:**
 ```text
 5
 1 2
@@ -67,7 +69,7 @@ make
 1 5
 ```
 
-**Saída:**
+**Output:**
 ```text
 4
 2
